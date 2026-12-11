@@ -1,0 +1,38 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# ===== 环境与密钥 =====
+.env
+*.key
+
+# ===== 项目数据 =====
+# 原始文档不进版本库（体积大、可能涉密）
+data/raw/*
+!data/raw/.gitkeep
+# 清洗中间产物与向量库由代码生成，不入库
+data/processed/*
+!data/processed/.gitkeep
+*.npy
+*.npz
+vector_store.json
+metadata.json
+
+# ===== 用户手动移动的旧代码副本（保留在本地，不进版本库） =====
+_moved_src_backup/
+tests/src/
+evaluation/src/
+
+# ===== Office 临时锁文件 =====
+~$*
+
+# ===== IDE / 系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

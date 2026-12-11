@@ -1,0 +1,23 @@
+# ===== 第1天：项目依赖清单 =====
+# Python 3.10+
+
+# 文档读取
+pypdf>=4.0.0            # PDF 读取
+python-docx>=1.1.0      # DOCX 读取（可选格式）
+
+# 数据处理（复用第2周 Pandas 清洗代码）
+pandas>=2.1.0
+numpy>=1.26.0
+
+# Embedding（二选一，按 .env 的 EMBEDDING_BACKEND 决定）
+# 方案A：本地模型，离线可跑，但需装 torch（体积大，网络差时难装）
+sentence-transformers>=2.7.0
+# 方案B：智谱 API，无需 torch，需 ZHIPUAI_API_KEY（第2周方案，网络受限时推荐）
+zhipuai>=2.1.0
+
+# LLM 调用（OpenAI 兼容接口，可指向本地 Ollama 或云端）
+openai>=1.6.0
+python-dotenv>=1.0.0    # 读取 .env 配置
+
+# 测试
+pytest>=7.4.0
