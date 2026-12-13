@@ -1,8 +1,10 @@
 # RAG 知识库问答系统
 
-> 第 6 周核心作品集项目 · **状态：已完成（第 7 天 README 定稿）** · `pytest` 115 passed
+> 第 6–7 周核心作品集项目 · **状态：已完成（第 7 周新增 Gradio Web 界面）** · `pytest` 115 passed
 
 一个从零实现的检索增强生成（RAG）问答系统：给它一批文档，系统自动清洗、分块、建向量库；用户提问时检索相关片段拼入 Prompt，由 LLM **仅基于文档内容**作答并给出出处。文档中没有依据的问题会被明确拒答，不会编造。
+
+提供两种使用方式：**命令行**（`main.py`）与 **Gradio 网页界面**（`app.py`，支持可调检索条数、可展开出处、流式打字机输出）。
 
 ---
 
@@ -58,8 +60,12 @@ LLM（glm-4-flash）
 rag-knowledge-base/
 ├── README.md                      ← 本文件（原理 + 运行方法）
 ├── agent.md                       ← Agent 执行手册：7 天任务规格与进度
+├── app.py                         ← Gradio Web 问答界面（第 7 周新增）
+├── assets/                        ← Demo 截图（首页 / 问答结果）
+│   ├── demo_home.png
+│   └── demo_qa_result.png
 ├── 文件夹说明.md                   ← E 盘交付目录说明
-├── requirements.txt               ← 依赖清单（Python 3.10+）
+├── requirements.txt               ← 依赖清单（Python 3.10+，含 gradio）
 ├── .env.example                   ← 环境变量样例（不含真实密钥）
 ├── config.py                      ← 集中配置：路径 / chunk / 阈值 / 模型名
 ├── main.py                        ← CLI 入口（build / ask，--verbose 排错）
@@ -155,6 +161,38 @@ python main.py --verbose ask "你的问题"
 问题：RAG 的全称是什么？
 回答：RAG 的全称是 Retrieval-Augmented Generation [片段1]。
 ```
+
+---
+
+## 3.4 Gradio 网页界面（第 7 周新增）
+
+不想敲命令？用 `app.py` 启动一个可交互的网页版知识库问答：
+
+```bash
+# 前置：已完成 .env 配置与 python main.py build（见 3.2 / 3.3）
+python app.py
+# 浏览器打开 http://127.0.0.1:7860
+```
+
+**界面功能**
+
+| 功能 | 说明 |
+|---|---|
+| 文本提问 | 输入框输入问题，回车或点击「提交问题」 |
+| 检索条数可调 | Slider 动态设置 `top_k`（1–9），实时观察召回片段数对答案的影响 |
+| 加载提示可见 | 提交后按钮变「⏳ 思考中…」并禁用，配状态文案 + 进度条 |
+| 流式打字机输出 | 答案逐 token 生成显示，不卡顿、不自以为死机 |
+| 出处可展开溯源 | 每个召回片段以折叠面板展示来源文件、块号、相似度与原文，点击即展开 |
+
+**Demo 截图**
+
+![问答结果](assets/demo_qa_result.png)
+
+> 图中：左侧提问「文本切分时 chunk_size 和 chunk_overlap 的作用」；右侧答案带 `[片段1][片段2]` 编号；下方 3 个出处面板已展开，可看到来源、块号与相似度。检索条数设为 3。
+
+![首页](assets/demo_home.png)
+
+**实现说明**：`app.py` 在应用层编排检索与生成（复用 `src` 的 `retriever` / `prompt` / `generator`），没有改动核心链路模块。流式输出直接调用智谱 SDK 的 `stream=True`，逐 chunk yield 到前端；出处折叠面板用 HTML `<details>` 渲染（`gr.Markdown(sanitize_html=False)`）。
 
 ---
 
@@ -287,7 +325,8 @@ Embedding A/B（`--compare` 实测）：
 - 实现多轮对话记忆与查询改写（HyDE / 多跳检索）
 - 增加 Rerank 模型（bge-reranker）二次排序，进一步提升召回质量
 - 把评估集扩展到 50+ 题，并接入 CI 做拒答率回归门禁
-- 提供 Web UI（Streamlit / Gradio）方便非技术用户测试
+- ~~提供 Web UI（Streamlit / Gradio）方便非技术用户测试~~ ✅ **已完成：第 7 周接入 Gradio（app.py）**
+- Web UI 进阶：多轮对话记忆、切换到 ChatInterface 形态、支持上传自定义文档重建索引
 
 ---
 
