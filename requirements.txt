@@ -21,3 +21,7 @@ python-dotenv>=1.0.0    # 读取 .env 配置
 
 # 测试
 pytest>=7.4.0
+
+# ===== 第7天：Gradio Web 界面 =====
+gradio>=4.0.0          # Web 问答界面（实测 6.33.0 可用；入口 app.py）
+
