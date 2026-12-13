@@ -36,3 +36,6 @@ evaluation/src/
 .idea/
 .DS_Store
 Thumbs.db
+
+# ===== Gradio 运行时缓存 =====
+.gradio/
